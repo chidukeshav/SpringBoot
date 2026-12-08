@@ -66,6 +66,7 @@ public class Student_Controller {
 	public void delete(@PathVariable int id) {
 		service.delete(id);
 	}
+	
 	@DeleteMapping("/deleteall")
 	public void deleteAll() {
 		service.deleteAll();
