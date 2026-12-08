@@ -1,8 +1,7 @@
 package com.jsp.SpringBootCRUD.service;
 
-
-
-
+import java.util.List;
+import java.util.Optional;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -12,17 +11,59 @@ import com.jsp.SpringBootCRUD.repo.Student_repo;
 
 @Service
 public class Student_service {
-	
+
 	@Autowired
 	Student_repo repo;
-	
-	
 
 	public Student saveStudent(Student s) {
 		return repo.save(s);
 	}
 
+	public List<Student> saveAllStudent(List<Student> s) {
+		return repo.saveAll(s);
 
+	}
 
-	
+	public List<Student> findAllStudent() {
+		return repo.findAll();
+
+	}
+
+	public Student findById(int id) {
+		Optional<Student> s = repo.findById(id);
+		if (s.isPresent()) {
+			return s.get();
+		}
+		return null;
+
+	}
+
+	public List<Student> findAll() {
+		return repo.findAll();
+	}
+
+	public Student update(Student s) {
+		return repo.save(s);
+	}
+
+	public Student partiallyUpdate(int id, Student editedData) {
+		Student existing = findById(id);
+		existing.setAge(editedData.getAge());
+		existing.setMarks(editedData.getMarks());
+		return repo.save(existing);
+	}
+
+	public void deleteById(int id) {
+		repo.findById(id);
+	}
+
+	public void delete(int id) {
+		Student s = findById(id);
+		repo.delete(s);
+	}
+
+	public void deleteAll() {
+		repo.deleteAll();
+	}
+
 }
