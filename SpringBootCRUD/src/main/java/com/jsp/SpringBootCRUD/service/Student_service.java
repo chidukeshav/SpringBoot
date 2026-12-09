@@ -66,4 +66,13 @@ public class Student_service {
 		repo.deleteAll();
 	}
 
+	public List<Student> finalByName(String name) {
+		return repo.findByName(name);
+	}
+
+	public List<Student> findBymarks(double min, double max) {
+		return repo.findByMarksBetween(min, max);
+
+	}
+
 }

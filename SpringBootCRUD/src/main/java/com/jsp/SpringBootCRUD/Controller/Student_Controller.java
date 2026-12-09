@@ -58,17 +58,29 @@ public class Student_Controller {
 		return service.partiallyUpdate(id, s);
 
 	}
+
 	@DeleteMapping("/deleteById/{id}")
 	public void deleteById(@PathVariable int id) {
 		service.deleteById(id);
 	}
+
 	@DeleteMapping("/delete/{id}")
 	public void delete(@PathVariable int id) {
 		service.delete(id);
 	}
-	
+
 	@DeleteMapping("/deleteall")
 	public void deleteAll() {
 		service.deleteAll();
+	}
+
+	@GetMapping("/findname/{name}")
+	public List<Student> findByName(@PathVariable String name) {
+		return service.finalByName(name);
+	}
+
+	@GetMapping("/marks/{min}/{max}")
+	public List<Student> findByMarks(@PathVariable double min, @PathVariable double max) {
+		return service.findBymarks(min, max);
 	}
 }
