@@ -7,6 +7,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import com.jsp.SpringBootCRUD.entity.Student;
+import com.jsp.SpringBootCRUD.exception.StudentNotFound;
 import com.jsp.SpringBootCRUD.repo.Student_repo;
 
 @Service
@@ -34,7 +35,7 @@ public class Student_service {
 		if (s.isPresent()) {
 			return s.get();
 		}
-		return null;
+		throw new StudentNotFound();
 
 	}
 
@@ -73,6 +74,11 @@ public class Student_service {
 	public List<Student> findBymarks(double min, double max) {
 		return repo.findByMarksBetween(min, max);
 
+	}
+
+	// custom querry
+	public List<Student> findByNameAndmarksgreaterThan(String name, double marks) {
+		return repo.findByNameAndMarksGreaterthan(name, marks);
 	}
 
 }

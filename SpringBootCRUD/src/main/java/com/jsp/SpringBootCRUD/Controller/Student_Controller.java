@@ -83,4 +83,9 @@ public class Student_Controller {
 	public List<Student> findByMarks(@PathVariable double min, @PathVariable double max) {
 		return service.findBymarks(min, max);
 	}
+
+	@GetMapping("/find/{name}/{marks}")
+	public List<Student> findByNameAndMarks(@PathVariable String name, @PathVariable double marks) {
+		return service.findByNameAndmarksgreaterThan(name, marks);
+	}
 }
