@@ -15,13 +15,13 @@ public class EmailService {
 	@Autowired
 	OtpGenerator generator;
 
-	public String sendEmail(String setTo, String subject, String text) {
-		String otp=generator.generateOtp();
+	public String sendEmail(String setTo,  String otp) {
+		//String otp=generator.generateOtp();
 		SimpleMailMessage message = new SimpleMailMessage();
 		message.setFrom("chidukeshav@gmail.com");
 		message.setTo(setTo);
-		message.setSubject(subject);
-		message.setText(text+" "+otp);
+		message.setSubject("Sending otp");
+		message.setText("The otp id:"+" "+otp);
 		sender.send(message);
 		return "mail sent successfully";
 

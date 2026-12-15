@@ -9,12 +9,26 @@ import org.springframework.stereotype.Service;
 import com.jsp.SpringBootCRUD.entity.Student;
 import com.jsp.SpringBootCRUD.exception.StudentNotFound;
 import com.jsp.SpringBootCRUD.repo.Student_repo;
+import com.jsp.SpringBootCRUD.util.OtpGenerator;
 
 @Service
 public class Student_service {
 
 	@Autowired
 	Student_repo repo;
+	
+	@Autowired
+	OtpGenerator generator;
+	@Autowired
+	EmailService emailservice;
+	
+	public Student SaveStudent(Student student) {
+		String otp=generator.generateOtp();
+		student.setOtp(otp);
+		Student s=repo.save(student);
+		emailservice.sendEmail(s.getEmail(), otp);
+		return s;
+	}
 
 	public Student saveStudent(Student s) {
 		return repo.save(s);

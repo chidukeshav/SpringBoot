@@ -95,8 +95,8 @@ public class Student_Controller {
 	}
 	
 	
-	@GetMapping("/email/{setTo}/{subject}/{text}")
-	public String sendMail(@PathVariable String setTo,@PathVariable String subject,@PathVariable String text) {
-		return eservice.sendEmail(setTo, subject, text);
-	}
+//	@GetMapping("/email/{setTo}/{subject}/{text}")
+//	public String sendMail(@PathVariable String setTo,@PathVariable String subject,@PathVariable String text) {
+//		return eservice.sendEmail(setTo, subject, text);
+//	}
 }
