@@ -14,6 +14,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.jsp.SpringBootCRUD.entity.Student;
+import com.jsp.SpringBootCRUD.service.EmailService;
 import com.jsp.SpringBootCRUD.service.Student_service;
 
 @RestController
@@ -21,6 +22,10 @@ public class Student_Controller {
 
 	@Autowired
 	Student_service service;
+	
+	@Autowired
+	EmailService eservice;
+	
 
 	@PostMapping("/save")
 	public Student save(@RequestBody Student s) {
@@ -87,5 +92,11 @@ public class Student_Controller {
 	@GetMapping("/find/{name}/{marks}")
 	public List<Student> findByNameAndMarks(@PathVariable String name, @PathVariable double marks) {
 		return service.findByNameAndmarksgreaterThan(name, marks);
+	}
+	
+	
+	@GetMapping("/email/{setTo}/{subject}/{text}")
+	public String sendMail(@PathVariable String setTo,@PathVariable String subject,@PathVariable String text) {
+		return eservice.sendEmail(setTo, subject, text);
 	}
 }
