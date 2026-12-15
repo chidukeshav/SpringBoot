@@ -22,7 +22,7 @@ public class Student_service {
 	@Autowired
 	EmailService emailservice;
 	
-	public Student SaveStudent(Student student) {
+	public Student saveStudent(Student student) {
 		String otp=generator.generateOtp();
 		student.setOtp(otp);
 		Student s=repo.save(student);
@@ -30,9 +30,9 @@ public class Student_service {
 		return s;
 	}
 
-	public Student saveStudent(Student s) {
-		return repo.save(s);
-	}
+//	public Student saveStudent(Student s) {
+//		return repo.save(s);
+//	}
 
 	public List<Student> saveAllStudent(List<Student> s) {
 		return repo.saveAll(s);

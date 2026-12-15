@@ -5,15 +5,13 @@ import org.springframework.mail.SimpleMailMessage;
 import org.springframework.mail.javamail.JavaMailSender;
 import org.springframework.stereotype.Service;
 
-import com.jsp.SpringBootCRUD.util.OtpGenerator;
 
 @Service
 public class EmailService {
 
 	@Autowired
 	JavaMailSender sender;
-	@Autowired
-	OtpGenerator generator;
+	
 
 	public String sendEmail(String setTo,  String otp) {
 		//String otp=generator.generateOtp();
