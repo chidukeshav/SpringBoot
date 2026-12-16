@@ -16,18 +16,34 @@ public class Student_service {
 
 	@Autowired
 	Student_repo repo;
-	
+
 	@Autowired
 	OtpGenerator generator;
 	@Autowired
 	EmailService emailservice;
-	
+
 	public Student saveStudent(Student student) {
-		String otp=generator.generateOtp();
+		String otp = generator.generateOtp();
+
 		student.setOtp(otp);
-		Student s=repo.save(student);
+		if (repo.existsByEmail(student.getEmail())) {
+			throw new RuntimeException("Student Already exist");
+
+		}
+		Student s = repo.save(student);
 		emailservice.sendEmail(s.getEmail(), otp);
 		return s;
+	}
+
+	public String verify(int id, String otp) {
+		Student s = findById(id);
+		if (s.getOtp() != null && s.getOtp().equals(otp)) {
+			s.setOtp("verified");
+			repo.save(s);
+			return "verified Successfully";
+		}
+		return "not verified";
+
 	}
 
 //	public Student saveStudent(Student s) {

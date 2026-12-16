@@ -1,3 +1,7 @@
+
+
+
+
 package com.jsp.SpringbootCRUDOperation.entity;
 
 import jakarta.persistence.Entity;
