@@ -6,8 +6,10 @@ import java.util.Optional;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import com.jsp.SpringBootCRUD.entity.Depertment;
 import com.jsp.SpringBootCRUD.entity.Student;
 import com.jsp.SpringBootCRUD.exception.StudentNotFound;
+import com.jsp.SpringBootCRUD.repo.DepartmentRepo;
 import com.jsp.SpringBootCRUD.repo.Student_repo;
 import com.jsp.SpringBootCRUD.util.OtpGenerator;
 
@@ -22,13 +24,24 @@ public class Student_service {
 	@Autowired
 	EmailService emailservice;
 
-	public Student saveStudent(Student student) {
+	@Autowired
+	DepartmentRepo departmentRepo;
+
+	public Student saveStudent( String dname,Student student) {
 		String otp = generator.generateOtp();
 
 		student.setOtp(otp);
 		if (repo.existsByEmail(student.getEmail())) {
 			throw new RuntimeException("Student Already exist");
 
+		}
+
+		Depertment depertment = departmentRepo.findByDname(dname)
+				.orElseThrow(() -> new RuntimeException("Dept not found"));
+		student.setDepertment(depertment);
+
+		if (student.getAddress() != null) {
+			student.getAddress().setStudent(student);
 		}
 		Student s = repo.save(student);
 		emailservice.sendEmail(s.getEmail(), otp);
