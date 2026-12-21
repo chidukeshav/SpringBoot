@@ -15,13 +15,16 @@ import lombok.Data;
 
 @Entity
 @Data
+
 public class Depertment {
+
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	private int id;
+
 	private String dname;
 
-	@OneToMany(mappedBy = "department", cascade = { CascadeType.PERSIST, CascadeType.MERGE })
+	@OneToMany(mappedBy = "depertment", cascade = { CascadeType.PERSIST, CascadeType.MERGE })
 	@JsonManagedReference
 	List<Student> studentlist = new ArrayList<Student>();
 }

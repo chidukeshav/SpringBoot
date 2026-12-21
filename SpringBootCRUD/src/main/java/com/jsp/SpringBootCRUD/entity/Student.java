@@ -1,4 +1,8 @@
 package com.jsp.SpringBootCRUD.entity;
+import java.util.ArrayList;
+import java.util.List;
+
+import com.fasterxml.jackson.annotation.JsonBackReference;
 import com.fasterxml.jackson.annotation.JsonManagedReference;
 
 import jakarta.persistence.CascadeType;
@@ -7,6 +11,7 @@ import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToMany;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.OneToOne;
 import jakarta.validation.constraints.Email;
@@ -57,7 +62,15 @@ private double marks;
 	@JsonManagedReference
 	private Address address;
 	
+	
 	@ManyToOne
+	@JoinColumn
+	@JsonBackReference
 	private Depertment depertment;
+	
+	@ManyToMany
+	private List<Course> courses = new ArrayList<Course>();
+	
+	
 	
 }
