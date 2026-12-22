@@ -11,6 +11,7 @@ import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
+import jakarta.persistence.JoinTable;
 import jakarta.persistence.ManyToMany;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.OneToOne;
@@ -69,7 +70,9 @@ private double marks;
 	private Depertment depertment;
 	
 	@ManyToMany
+	@JoinTable(name = "student_courselist",joinColumns = @JoinColumn(name = "student_id"), inverseJoinColumns = @JoinColumn(name = "course_cid"))
 	private List<Course> courses = new ArrayList<Course>();
+	
 	
 	
 	
