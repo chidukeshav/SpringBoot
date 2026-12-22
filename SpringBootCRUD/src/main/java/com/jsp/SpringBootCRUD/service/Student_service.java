@@ -6,9 +6,11 @@ import java.util.Optional;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import com.jsp.SpringBootCRUD.entity.Course;
 import com.jsp.SpringBootCRUD.entity.Depertment;
 import com.jsp.SpringBootCRUD.entity.Student;
 import com.jsp.SpringBootCRUD.exception.StudentNotFound;
+import com.jsp.SpringBootCRUD.repo.Course_repo;
 import com.jsp.SpringBootCRUD.repo.DepartmentRepo;
 import com.jsp.SpringBootCRUD.repo.Student_repo;
 import com.jsp.SpringBootCRUD.util.OtpGenerator;
@@ -26,6 +28,9 @@ public class Student_service {
 
 	@Autowired
 	DepartmentRepo departmentRepo;
+	
+	@Autowired
+	Course_repo course_repo;
 
 	public Student saveStudent( String dname,Student student) {
 		String otp = generator.generateOtp();
@@ -122,6 +127,13 @@ public class Student_service {
 	// custom querry
 	public List<Student> findByNameAndmarksgreaterThan(String name, double marks) {
 		return repo.findByNameAndMarksGreaterthan(name, marks);
+	}
+	
+	public Student assigncourse(int sid, List<Integer>cid) {
+		Student s= findById(sid);
+		List<Course>courses=course_repo.findAllById(cid);
+		s.setCourses(courses);
+		return repo.save(s);
 	}
 
 }

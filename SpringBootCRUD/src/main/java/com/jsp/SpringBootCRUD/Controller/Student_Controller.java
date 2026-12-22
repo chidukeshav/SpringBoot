@@ -104,4 +104,8 @@ public class Student_Controller {
 //	public String sendMail(@PathVariable String setTo,@PathVariable String subject,@PathVariable String text) {
 //		return eservice.sendEmail(setTo, subject, text);
 //	}
+	@PostMapping("/assign/{sid}/{cid}")
+	public Student assigncourse(@PathVariable int sid,@PathVariable  List<Integer>cid) {
+		return service.assigncourse(sid, cid);
+	}
 }
