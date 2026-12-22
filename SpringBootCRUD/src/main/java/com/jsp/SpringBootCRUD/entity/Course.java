@@ -1,5 +1,7 @@
 package com.jsp.SpringBootCRUD.entity;
 
+import java.util.List;
+
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
@@ -15,4 +17,7 @@ public class Course {
 	private int cid;
 	private String came;
 	private double fees;
+	
+	
+	
 }
