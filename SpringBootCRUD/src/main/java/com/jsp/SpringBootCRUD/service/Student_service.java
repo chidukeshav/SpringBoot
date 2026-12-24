@@ -3,7 +3,11 @@ package com.jsp.SpringBootCRUD.service;
 import java.util.List;
 import java.util.Optional;
 
+
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 
 import com.jsp.SpringBootCRUD.entity.Course;
@@ -134,6 +138,11 @@ public class Student_service {
 		List<Course>courses=course_repo.findAllById(cid);
 		s.setCourses(courses);
 		return repo.save(s);
+	}
+	public Page<Student>findwithpagination(int pagenum,int size){
+		Pageable pageable=PageRequest.of(pagenum, size);
+		return repo.findAll(pageable);
+		
 	}
 
 }

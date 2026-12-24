@@ -3,6 +3,7 @@ package com.jsp.SpringBootCRUD.Controller;
 import java.util.List;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.domain.Page;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PatchMapping;
@@ -107,5 +108,10 @@ public class Student_Controller {
 	@PostMapping("/assign/{sid}/{cid}")
 	public Student assigncourse(@PathVariable int sid,@PathVariable  List<Integer>cid) {
 		return service.assigncourse(sid, cid);
+	}
+	
+	@GetMapping("/get/{pagenum}/{size}")
+	public Page<Student>getStudent(@PathVariable int pagenum,@PathVariable int size){
+		return service.findwithpagination(pagenum, size);
 	}
 }
